@@ -5,19 +5,41 @@ import {WebSocketTransport} from '@colyseus/ws-transport'
 import type {Identity,Session} from '../identity/sessions.ts'
 import {fail,Limits,type Reply} from '../http/errors.ts'
 import type {characters} from '../characters/store.ts'
-import {Game,Snapshot,command,uuid,createRoom,joinRoom,grant,type Character,type Owner} from '../../../../packages/contracts/src/index.ts'
+import {Game,command,uuid,createRoom,joinRoom,grant,type Character,type Owner} from '../../../../packages/contracts/src/index.ts'
+import {project} from '../../../../packages/character/src/index.ts'
 
 export const catalog=Game.parse({gameId:'bomb-tag',title:'Bomb Tag',version:'0.1.0',minPlayers:2,maxPlayers:8,
   lobbyEnabled:true,playable:false,reason:'เปิดให้ทดลองห้องพัก ยังไม่เปิดให้เล่น'})
 type Table={id:string,code:string,revision:number,slots:Set<Slot>,members:Slot[]}
 type Slot={s:Session,table:Table,character:Character,playerId:string,ready:boolean,until:number,
-  digest?:string,seat?:string,claimed?:boolean,socket?:Client,
+  digest?:string,seat?:string,claimed?:boolean,socket?:Client,wipe:()=>void,
+  invalid:number[],errors:number[],
   seen:Map<string,{fingerprint:string,until:number,error?:string}>,
   buckets:Map<string,{at:number,tokens:number}>}
 const now=()=>performance.now()
 const digest=(value:string)=>createHash('sha256').update(value).digest('hex')
-function project({characterId,revision,displayName,appearance,assetCatalogVersion,schemaVersion}:Owner){
-  return Snapshot.parse({characterId,revision,displayName,appearance,assetCatalogVersion,schemaVersion})
+// The pinned transport installs Colyseus' binary decoder during onConnection.
+// Wrap that listener before the next I/O turn, so replay and malformed packets count too.
+// With maxPayload 1024 the same bucket also caps input at 40 KiB/s, burst 10 KiB.
+class GuardedTransport extends WebSocketTransport {
+  protected override async onConnection(...args:Parameters<WebSocketTransport['onConnection']>){
+    const [ws]=args
+    await super.onConnection(...args)
+    const listeners=ws.listeners('message')
+    if(listeners.length!==1){ws.terminate();return}
+    const decode=listeners[0] as (data:unknown,binary:boolean)=>void
+    ws.removeListener('message',decode)
+    let tokens=10,last=now(),closed=false
+    ws.on('message',(data:unknown,binary:boolean)=>{
+      if(closed)return
+      const at=now()
+      tokens=Math.min(10,tokens+(at-last)*0.04)
+      last=at
+      if(!binary||tokens<1){closed=true;ws.close(4008);return}
+      tokens--
+      decode.call(ws,data,binary)
+    })
+  }
 }
 function header(t:Table){return {protocolVersion:1,roomId:t.id,roomRevision:t.revision}}
 function publish(t:Table){
@@ -45,6 +67,7 @@ export async function rooms(http:Server,auth:Identity,origin:()=>string,store:Re
   function release(q:Slot,disconnect=true){
     if(slots.get(q.s.owner)!==q)return
     slots.delete(q.s.owner)
+    q.wipe()
     if(q.seat)seats.delete(q.seat)
     const t=q.table
     t.slots.delete(q)
@@ -61,11 +84,22 @@ export async function rooms(http:Server,auth:Identity,origin:()=>string,store:Re
     if(!q||q.socket!==client||!valid(q))return client.leave(4001)
     const t=q.table
     const id=uuid.safeParse((raw as {requestId?:unknown})?.requestId).data
-    const answer=(error?:string)=>client.send(error?'error':'ack',{...header(t),...(id?{requestId:id}:{}),
-      payload:error?{code:error,...(error==='RATE_LIMITED'?{retryAfterMs:1000}:{})}:{accepted:true}})
-    if(!allowed(q,kind))return answer('RATE_LIMITED')
+    const answer=(error?:string)=>{
+      if(error){
+        q.errors=q.errors.filter(t=>t>now()-1000)
+        if(q.errors.length>=3)return
+        q.errors.push(now())
+      }
+      client.send(error?'error':'ack',{...header(t),...(id?{requestId:id}:{}),
+        payload:error?{code:error,...(error==='RATE_LIMITED'?{retryAfterMs:1000}:{})}:{accepted:true}})
+    }
     const msg=command(kind,raw)
-    if(!msg||!id)return answer((raw as {protocolVersion?:unknown})?.protocolVersion!==1?'UNSUPPORTED_VERSION':'INVALID_REQUEST')
+    if(!msg||!id){
+      q.invalid=q.invalid.filter(t=>t>now()-10000)
+      if(q.invalid.push(now())>=5)return release(q)
+      return answer((raw as {protocolVersion?:unknown})?.protocolVersion!==1?'UNSUPPORTED_VERSION':'INVALID_REQUEST')
+    }
+    if(!allowed(q,kind))return answer('RATE_LIMITED')
     const fingerprint=JSON.stringify([kind,msg.payload])
     for(const [key,v] of q.seen)if(v.until<=now())q.seen.delete(key)
     const prior=q.seen.get(id)
@@ -90,6 +124,7 @@ export async function rooms(http:Server,auth:Identity,origin:()=>string,store:Re
       this.roomId=randomUUID()
       this.autoDispose=false
       this.maxClients=catalog.maxPlayers
+      this.maxMessagesPerSecond=40
       this.seatReservationTimeout=15
       await this.setPrivate(true)
       this.onMessage('*',(client,kind,body)=>receive(client,String(kind),body))
@@ -113,7 +148,7 @@ export async function rooms(http:Server,auth:Identity,origin:()=>string,store:Re
   await matchMaker.setup()
   matchMaker.defineRoomType('lobby',LobbyRoom)
   await matchMaker.accept()
-  const transport=new WebSocketTransport({server:http,maxPayload:1024,perMessageDeflate:false,beforeUpgrade(req){
+  const transport=new GuardedTransport({server:http,maxPayload:1024,perMessageDeflate:false,beforeUpgrade(req){
     try{
       const url=new URL(req.url), cookie=req.headers.get('cookie')
       const q=seats.get(url.searchParams.get('sessionId')??'')
@@ -145,6 +180,8 @@ export async function rooms(http:Server,auth:Identity,origin:()=>string,store:Re
         const found=tables.get(input.code)
         if(!found?.members.length)fail(404,'ROOM_NOT_FOUND')
         if(found.slots.size>=catalog.maxPlayers)fail(409,'ROOM_FULL')
+        const native=matchMaker.getLocalRoomById(found.id)
+        if(!native||native.locked)fail(409,'SEAT_PENDING')
         table=found
       }else{
         const {roomId:id}=await matchMaker.createRoom('lobby',{})
@@ -155,19 +192,21 @@ export async function rooms(http:Server,auth:Identity,origin:()=>string,store:Re
         tables.set(code,table)
       }
       const admissionGrant=randomBytes(32).toString('hex')
+      const data={roomId:table.id,admissionGrant,expiresAt:new Date(Date.now()+15000).toISOString(),
+        ...(creating?{code:table.code}:{})}
       const q:Slot={s,table,character:project(item),playerId:randomUUID(),ready:false,until:now()+15000,
-        digest:digest(admissionGrant),seen:new Map(),buckets:new Map()}
+        digest:digest(admissionGrant),seen:new Map(),buckets:new Map(),invalid:[],errors:[],
+        wipe(){data.admissionGrant='';this.digest=undefined}}
       slots.set(s.owner,q)
       table.slots.add(q)
-      return {status:creating?201:200,data:{roomId:table.id,admissionGrant,expiresAt:new Date(Date.now()+15000).toISOString(),
-        ...(creating?{code:table.code}:{})},valid:()=>!!q.digest&&valid(q)}
+      return {status:creating?201:200,data,valid:()=>!!q.digest&&valid(q)}
     }finally{pending.delete(s.owner)}
   }
   async function exchange(s:Session,id:string,body:unknown){
     s.limits.take('exchange',20)
     const v=grant.parse(body),q=slots.get(s.owner)
     if(!q||q.s!==s||q.table.id!==id||!valid(q)||q.digest!==digest(v.admissionGrant))fail(403,'FORBIDDEN')
-    q.digest=undefined
+    q.wipe()
     let seat
     try{seat=await matchMaker.joinById(id,{})}
     catch{release(q);fail(409,'ROOM_FULL')}
@@ -182,6 +221,14 @@ export async function rooms(http:Server,auth:Identity,origin:()=>string,store:Re
       const q=slots.get(s.owner)
       if(q&&item.revision>q.character.revision){q.character=project(item);q.ready=false;publish(q.table)}
     },
-    async stop(){clearInterval(timer);for(const q of slots.values())release(q);await matchMaker.gracefullyShutdown()}
+    async stop(){
+      clearInterval(timer)
+      for(const t of tables.values()){
+        for(const member of t.members)member.socket?.send('room.closed',{...header(t),payload:{reason:'SHUTDOWN'}})
+        t.members.length=0
+      }
+      for(const q of slots.values())release(q)
+      await matchMaker.gracefullyShutdown()
+    }
   }
 }

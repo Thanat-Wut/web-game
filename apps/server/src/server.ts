@@ -1,5 +1,6 @@
 import { createServer, type IncomingMessage } from 'node:http'
 import { once } from 'node:events'
+import { readFile } from 'node:fs/promises'
 import { randomUUID } from 'node:crypto'
 import { z } from 'zod'
 import {database} from './db/pool.ts'
@@ -25,7 +26,6 @@ export async function boot(port:number){
   const pool=await database()
   const store=characters(pool)
   const limits=new Limits()
-  let lobby:Awaited<ReturnType<typeof rooms>>
   const auth=identities(pool,s=>lobby.revoke(s))
   let origin=''
   const http=createServer(async(req,res)=>{
@@ -42,6 +42,15 @@ export async function boot(port:number){
       if(req.socket.remoteAddress!=='127.0.0.1'||h.host!==new URL(origin).host||
         ((method!=='GET'||h.origin!==undefined)&&h.origin!==origin))fail(403,'FORBIDDEN')
       if(method==='GET'&&path==='/health')return reply({status:200,data:health()})
+      if(method==='GET'&&(path==='/'||/^\/assets\/[a-zA-Z0-9_-]+\.(js|css|svg)$/.test(path))){
+        const file=path==='/'?'/index.html':path
+        const bytes=await readFile('apps/web/dist'+file).catch(()=>fail(404,'NOT_FOUND'))
+        res.setHeader('Content-Security-Policy',"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' "+origin.replace('http:','ws:')+"; img-src 'self' data:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'")
+        res.setHeader('Referrer-Policy','no-referrer')
+        res.setHeader('Content-Type',file.endsWith('.js')?'text/javascript':file.endsWith('.css')?'text/css':file.endsWith('.svg')?'image/svg+xml':'text/html; charset=utf-8')
+        res.end(bytes)
+        return
+      }
       if(method==='POST'&&path==='/v1/dev/session'){
         if(h['x-dev-session']!=='1')fail(403,'FORBIDDEN')
         limits.take('dev',10)
@@ -89,7 +98,7 @@ export async function boot(port:number){
       reply({status:e.status,data:{code:e.message,requestId}})
     }
   })
-  lobby=await rooms(http,auth,()=>origin,store)
+  const lobby:Awaited<ReturnType<typeof rooms>>=await rooms(http,auth,()=>origin,store)
   lobby.transport.listen(port,'127.0.0.1')
   await once(http,'listening')
   const address=http.address()

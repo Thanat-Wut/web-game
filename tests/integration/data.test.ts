@@ -9,6 +9,7 @@ test('session, ownership, validation, atomic writes and restart against PostgreS
   const a=new Browser(server.origin), b=new Browser(server.origin)
   try {
     expect((await a.request('/v1/characters')).status).toBe(401)
+    expect((await a.request('/v1/session','GET',undefined,{Cookie:'hub_sid='+randomUUID()})).status).toBe(401)
     expect((await a.request('/v1/dev/session','POST',{}, {Origin:'http://127.0.0.1:1'})).status).toBe(403)
     const first=await a.register('มะลิ')
     const other=await b.register('นที',1)
@@ -19,6 +20,9 @@ test('session, ownership, validation, atomic writes and restart against PostgreS
     expect((await b.request(path,'PUT',edit)).status).toBe(404)
     expect((await a.request(path,'PUT',edit,{'X-CSRF-Token':'bad'})).status).toBe(403)
     expect((await a.request(path,'PUT',{...edit,appearance:{...presets[1],hairId:'bad'}})).status).toBe(422)
+    expect((await a.request(path,'PUT',{...edit,appearance:{...presets[1],bodyId:'https://invalid.example'}})).status).toBe(422)
+    expect((await a.request(path,'PUT',{...edit,ownerAccountId:other.characterId})).status).toBe(400)
+    expect((await a.request(path,'PUT',{...edit,expectedRevision:'1'})).status).toBe(400)
     expect((await a.request(path)).data).toEqual(first)
     const ids=[randomUUID(),randomUUID()]
     const updates=await Promise.all(ids.map(key=>a.request(path,'PUT',edit,{'Idempotency-Key':key})))

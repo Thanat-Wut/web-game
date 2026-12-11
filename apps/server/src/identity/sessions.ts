@@ -70,6 +70,7 @@ export function identities(pool:Pool,onRevoke:(s:Session)=>void){
     cookies(res)
   }
   async function once(s:Session,action:string,key:unknown,body:unknown,work:()=>Promise<Reply>){
+    if(!live(s))fail(401,'UNAUTHENTICATED')
     const t=performance.now(), id=action+':'+uuid.parse(key), fingerprint=hash(JSON.stringify(body))
     for(const [k,record] of s.ledger)if(record.complete&&record.until<=t)s.ledger.delete(k)
     const prior=s.ledger.get(id)

@@ -1,4 +1,6 @@
 import { randomBytes } from 'node:crypto'
+import process from 'node:process'
+import console from 'node:console'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
 import { resolve, join } from 'node:path'
