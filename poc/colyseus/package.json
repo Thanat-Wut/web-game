@@ -1,0 +1,19 @@
+{
+  "name": "r00-r-colyseus-authorization-proof",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "engines": {
+    "node": "24.24.0"
+  },
+  "packageManager": "pnpm@11.29.1",
+  "scripts": {
+    "test": "node --test --test-reporter=spec proof.test.mjs"
+  },
+  "dependencies": {
+    "@colyseus/core": "0.18.30",
+    "@colyseus/schema": "5.0.53",
+    "@colyseus/sdk": "0.18.10",
+    "@colyseus/ws-transport": "0.18.5"
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "startedUtc": "2026-12-11T04:40:33.6827632Z",
+  "platform": "win32-x64",
+  "transport": "127.0.0.1 / HTTP + WebSocket",
+  "runtime": "24.24.0",
+  "packageManager": "pnpm@11.29.1",
+  "command": "node --test --test-reporter=tap proof.test.mjs",
+  "exitCode": 0,
+  "durationMs": 16957.3191,
+  "scenarioCount": 13,
+  "passed": 13,
+  "skipped": 0,
+  "runnerIncludesParent": true,
+  "expectedDeniedUpgradeWarnings": 3,
+  "scenarios": [
+    {
+      "case": 1,
+      "name": "authorized player enters a private room",
+      "durationMs": 60.8582,
+      "outcome": "PASS"
+    },
+    {
+      "case": 2,
+      "name": "no authenticated session, no entry",
+      "durationMs": 4.3009,
+      "outcome": "PASS"
+    },
+    {
+      "case": 3,
+      "name": "forged grant rejected",
+      "durationMs": 1.2706,
+      "outcome": "PASS"
+    },
+    {
+      "case": 4,
+      "name": "grant expires after advancing 15000 ms",
+      "durationMs": 2.1229,
+      "outcome": "PASS"
+    },
+    {
+      "case": 5,
+      "name": "unauthorized private entry and alternate routes denied",
+      "durationMs": 40.3747,
+      "outcome": "PASS"
+    },
+    {
+      "case": 6,
+      "name": "spoofed playerId cannot act for another member",
+      "durationMs": 30.9974,
+      "outcome": "PASS"
+    },
+    {
+      "case": 7,
+      "name": "direct state, score and outcome writes denied",
+      "durationMs": 64.0149,
+      "outcome": "PASS"
+    },
+    {
+      "case": 8,
+      "name": "two occupied seats block third eligible player",
+      "durationMs": 2.5037,
+      "outcome": "PASS"
+    },
+    {
+      "case": 9,
+      "name": "malformed, unknown and old protocol messages rejected",
+      "durationMs": 123.4934,
+      "outcome": "PASS"
+    },
+    {
+      "case": 10,
+      "name": "stolen resume grant and native reconnect cannot take over",
+      "durationMs": 152.3368,
+      "outcome": "PASS"
+    },
+    {
+      "case": 11,
+      "name": "duplicate, revocation before upgrade and expired grace rejected",
+      "durationMs": 60.0267,
+      "outcome": "PASS"
+    },
+    {
+      "case": 12,
+      "name": "two rooms isolate membership and state",
+      "durationMs": 153.8228,
+      "outcome": "PASS"
+    },
+    {
+      "case": 13,
+      "name": "two SDK clients converge after server-authorized ready changes",
+      "durationMs": 14807.5596,
+      "outcome": "PASS"
+    }
+  ],
+  "sha256": {
+    "fixture.mjs": "3615d45f431c28afc3beb91599bf3cbee953afd28af17fb23c3dac0f4475b09b",
+    "package.json": "46f56194a0088dc41d592280d1b80115f65fd3ff092bd8e5d108cafcfc0f33d2",
+    "pnpm-lock.yaml": "fa231e6a34fcb91011e73752b95afe8eca6c4d18566d7f19b6b0128ce2c82883",
+    "pnpm-workspace.yaml": "8216a83de20c02b42ad187bf8b32bbae29f6b1e2fca0f1892d19274a28d4a52e",
+    "proof.test.mjs": "e32e69e3c62339807a92422433a76b72365cb11faf8b299ad4f69bb05f52bc5e"
+  },
+  "audit": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0
+    },
+    "dependencies": 87,
+    "devDependencies": 0,
+    "optionalDependencies": 9,
+    "totalDependencies": 96
+  }
+}
