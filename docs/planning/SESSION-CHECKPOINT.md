@@ -37,3 +37,10 @@
 - Task 04 · ชุดแรกผ่าน 12/13 พบ pending ค้างเมื่อ sync สำเร็จ แก้แล้วรันผ่าน 13/13 กำลังตรวจอิสระและเตรียมทดสอบซ้ำใน checkout แยก บันทึกการแก้ไขเฉพาะ branch ตรวจรับ
 
 - Task 04–06 · POC commit 0ed9655f621d4e4f9d1c38ff9dc6dfe618286497 ผ่าน 13 กรณีและผ่านซ้ำใน local clone ใช้ store offline เดิม ปรับหลัง review เรื่อง grace, revoke, malformed message และการแยกห้อง ยืนยันข้อจำกัด native seat TTL 15 วินาที ปรับแผน R01 แล้ว ต่อไปตรวจ staged files และ SHA ของ branch ส่งมอบ
+
+### ปิด R00-R · READY_FOR_SUPERVISOR_REVIEW
+
+- Current branch `codex/r00-readiness` · HEAD และ last verified commit ก่อนเพิ่มรายงานปิดรอบ `be015714bde93ab10388e74e62b8a3e628250ab4` ตรงกับ GitHub และ clone ใหม่ ผ่าน git fsck ตรวจ SHA ของรายงานฉบับส่งจริงด้วย `git rev-parse HEAD` เทียบ `git ls-remote origin refs/heads/codex/r00-readiness` และ SHA ที่ส่งให้ Supervisor ในแชต
+- ตรวจเสร็จตาม [RR01–RR12](../testing/R00-R-ACCEPTANCE-MATRIX.md) [ผล 13/13](../evidence/R00-R-RESULTS.json) หลังทบทวนอิสระ ทดสอบซ้ำใน clone แยกแล้ว มีข้อจำกัดเรื่องการจอง native seat และยังไม่มี browser/DB จริง
+- ไม่ต้องทำ R00 ใหม่ หากไม่มีสำเนา local ใช้ `git clone -b codex/r00-readiness https://github.com/Thanat-Wut/web-game.git` ในตำแหน่งว่าง ตรวจ `git fsck --full`, `git status --short --branch`, HEAD และ main ก่อนดำเนินการ ตรวจ usage ที่บัญชีปัจจุบันใหม่และเว้นสำรอง 5–10% โดยไม่บันทึกค่าบัญชีต่อสาธารณะ
+- **ถัดไป** Supervisor ตรวจ [รายงาน](../reports/R00-R-SUPERVISOR-REPORT.md) และ Owner ตัดสิน GO, base commit, stack และ scope ตามทะเบียน ไม่มีงาน R01 ที่ได้รับอนุมัติ ห้าม merge หรือ deploy จาก checkpoint นี้

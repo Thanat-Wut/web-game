@@ -24,5 +24,5 @@
 |P0 · 02–03|ทบทวน stack, รุ่นแก้ไข, lock และ runtime แยก|01|DONE|
 |P0 · 04|ทดสอบ Colyseus ผ่าน HTTP/WS จริง|03|DONE|
 |P1 · 05–06|ตรวจ contract และปรับ R01-PLAN|04|DONE|
-|P2 · 07|review, ตรวจ recovery, ส่ง branch และรายงาน|04–06|ACTIVE|
+|P2 · 07|review, ตรวจ recovery, ส่ง branch และรายงาน|04–06|DONE|
 |Gate|R01 foundation|คำอนุมัติเจ้าของใหม่|NOT_AUTHORIZED|

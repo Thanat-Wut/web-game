@@ -1,6 +1,8 @@
 # Multiplayer Game Hub • สถานะโครงการ
 
-11 ธ.ค. 2026 · R00-R · **CONDITIONAL_GO** สำหรับ readiness เท่านั้น · R01 NOT_AUTHORIZED
+11 ธ.ค. 2026 · R00-R · **READY_FOR_SUPERVISOR_REVIEW** · R01 NOT_AUTHORIZED
+
+[รายงานส่งตรวจ](../reports/R00-R-SUPERVISOR-REPORT.md) · [หลักฐาน RR01–RR12](../testing/R00-R-ACCEPTANCE-MATRIX.md)
 
 ใช้ [repository สาธารณะ](https://github.com/Thanat-Wut/web-game) main เก็บ baseline ส่วน codex/r00-readiness เป็น branch ส่งตรวจ ดู [คิวงาน](TASK-QUEUE.md) และ [จุดกู้คืน](SESSION-CHECKPOINT.md)
 
@@ -22,7 +24,7 @@
 
 ## สถานะล่าสุด R00-R
 
-- สาขาปัจจุบัน codex/r00-readiness ฐาน main [2acfeab](https://github.com/Thanat-Wut/web-game/commit/2acfeab8aaacae5c26966b928c1ac1577471ce95) และ [หลักฐาน 0ed9655](https://github.com/Thanat-Wut/web-game/commit/0ed9655f621d4e4f9d1c38ff9dc6dfe618286497) ตรวจ SHA ล่าสุดด้วย git rev-parse HEAD และ git ls-remote origin refs/heads/codex/r00-readiness
+- สาขาปัจจุบัน codex/r00-readiness ฐาน main [2acfeab](https://github.com/Thanat-Wut/web-game/commit/2acfeab8aaacae5c26966b928c1ac1577471ce95) และ [หลักฐาน 0ed9655](https://github.com/Thanat-Wut/web-game/commit/0ed9655f621d4e4f9d1c38ff9dc6dfe618286497) ตรวจ remote clone ถึง be015714bde93ab10388e74e62b8a3e628250ab4 แล้ว ไม่มีงานที่กำลังพัฒนา ตรวจ SHA ล่าสุดด้วย git rev-parse HEAD และ git ls-remote origin refs/heads/codex/r00-readiness
 - เสร็จแล้วทั้งการเก็บ baseline สาธารณะ ตรวจชุด runtime แยก ทำ POC ตรวจอิสระและปรับแผน พบข้อจำกัดการคืนที่นั่งหลังเพิกถอน ดู [รายงาน POC](../reports/COLYSEUS-POC-REPORT.md) และ [รุ่นที่ตรวจ](../security/RUNTIME-SECURITY-BASELINE.md)
 - ผ่าน 13/13 กรณีใน POC และตรวจซ้ำใน checkout ใหม่แล้ว ไม่มีผลรับรอง AC สำหรับระบบจริง ยังไม่สร้าง app, DB หรือ branch R01
 - ขั้นถัดไปให้ Supervisor พิจารณาแผนและข้อจำกัด Owner ต้องอนุมัติขอบเขตและ base commit ก่อนเริ่มงาน สิทธิ์อัปเกรดส่วนกลาง การ merge และ deploy ยังไม่รวมในรอบนี้
