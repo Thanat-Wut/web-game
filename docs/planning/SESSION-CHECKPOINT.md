@@ -48,3 +48,5 @@
 - R01 M1 · 2026-12-11 05:07:27 UTC · codex/r01-foundation · HEAD ก่อน checkpoint 985a2ea2d145294d69565542dd69a9ba0623721a · ผ่าน build, typecheck, 4 unit tests และ audit 303 dependencies ไม่พบ advisory ใช้ Node 24.24.0 กับ pnpm 11.29.1 แยกใน workspace ติดเงื่อนไขอายุ Playwright 1.66.0 จึงพักการติดตั้ง · ถัดไป M2 เริ่มฐานทดสอบ 127.0.0.1 และรัน db:migrate:test
 
 - R01 M2 · 2026-12-11 05:11:26 UTC · codex/r01-foundation · HEAD ก่อน checkpoint 846f00ab02798912fd26d78ddab1040361dfa5dd · ผ่าน migration ใหม่และซ้ำ, HTTP integration จริง ตรวจ owner, concurrent PUT, session expiry/restart และ CAS ใช้ฐาน game_hub_test เฉพาะเครื่อง พอร์ต 55432 แทนค่าเสนอเดิม Typecheck รอ client platform.ts · ถัดไป M3 เชื่อม Colyseus และ browser cookie ตรวจ admission กับ seat expiry
+
+- R01 M3 · 2026-12-11 05:16:30 UTC · codex/r01-foundation · HEAD ก่อน checkpoint 79e4c03dcff9b574c1669dd921a136c460beeebc · 01E ผ่าน integration 2/2 รวม cookie-bound WS, 8+1, grant replay, รอ 15.5 s และ revoke โอน host ไม่มี gameplay · ถัดไป 01F/G เชื่อม platform.ts ที่ยังขาดจึง typecheck UI ไม่ผ่าน แล้วทดสอบ browser จริง

@@ -7,6 +7,7 @@ import {identities} from './identity/sessions.ts'
 import {characters} from './characters/store.ts'
 import {fail,HttpError,Limits,type Reply} from './http/errors.ts'
 import {health} from './http/health.ts'
+import {rooms,catalog} from './rooms/lobby.ts'
 
 async function parseBody(req:IncomingMessage){
   if(req.headers['content-type']?.split(';')[0]!=='application/json')fail(400,'INVALID_REQUEST')
@@ -24,7 +25,8 @@ export async function boot(port:number){
   const pool=await database()
   const store=characters(pool)
   const limits=new Limits()
-  const auth=identities(pool,()=>{})
+  let lobby:Awaited<ReturnType<typeof rooms>>
+  const auth=identities(pool,s=>lobby.revoke(s))
   let origin=''
   const http=createServer(async(req,res)=>{
     const requestId=randomUUID()
@@ -52,13 +54,20 @@ export async function boot(port:number){
       const character=/^\/v1\/characters\/([^/]+)$/.exec(path)?.[1]
       if(method==='GET'){
         s.limits.take('read',120)
-        if(path==='/v1/session')return reply({status:200,data:{authenticated:true,csrfToken:s.csrf,activeRoomId:null}})
+        if(path==='/v1/session')return reply({status:200,data:{authenticated:true,csrfToken:s.csrf,activeRoomId:lobby.active(s)}})
+        if(path==='/v1/games')return reply({status:200,data:{items:[catalog]}})
         if(character)return reply({status:200,data:await store.get(s.owner,character)})
         if(path==='/v1/characters'){
           const item=await store.get(s.owner)
           return reply({status:200,data:{items:item?[item]:[]}})
         }
       }
+      if(method==='POST'&&(path==='/v1/rooms'||path==='/v1/rooms/join')){
+        const body=await parseBody(req)
+        return reply(await auth.once(s,method+path,h['idempotency-key'],body,()=>lobby.admit(s,path==='/v1/rooms',body)))
+      }
+      const target=/^\/matchmake\/joinById\/([a-f0-9-]+)$/.exec(path)?.[1]
+      if(method==='POST'&&target)return reply(await lobby.exchange(s,target,await parseBody(req)))
       if(method==='DELETE'&&path==='/v1/session'){
         await auth.logout(s,res)
         return reply({status:204})
@@ -68,6 +77,7 @@ export async function boot(port:number){
         return reply(await auth.once(s,method+path,h['idempotency-key'],body,async()=>{
           s.limits.take('write',10)
           const data=await store.save(s.owner,character,body)
+          lobby.update(s,data)
           return {status:character?200:201,data}
         }))
       }
@@ -79,14 +89,18 @@ export async function boot(port:number){
       reply({status:e.status,data:{code:e.message,requestId}})
     }
   })
-  http.listen(port,'127.0.0.1')
+  lobby=await rooms(http,auth,()=>origin,store)
+  lobby.transport.listen(port,'127.0.0.1')
   await once(http,'listening')
   const address=http.address()
   if(!address||typeof address==='string')throw new Error('Invalid loopback listener')
   origin='http://127.0.0.1:'+address.port
   return {origin, async close(){
     auth.dispose()
-    await new Promise<void>(resolve=>http.close(()=>resolve()))
+    await lobby.stop()
+    const closed=once(http,'close')
+    lobby.transport.shutdown()
+    await closed
     await pool.end()
   }}
 }
