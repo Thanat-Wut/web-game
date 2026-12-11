@@ -1,0 +1,7 @@
+packages:
+  - apps/*
+  - packages/*
+strictPeerDependencies: true
+engineStrict: true
+ignoreScripts: true
+minimumReleaseAge: 1440

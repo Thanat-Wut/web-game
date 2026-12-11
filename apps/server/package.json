@@ -1,0 +1,5 @@
+{
+  "name": "@hub/server",
+  "private": true,
+  "type": "module"
+}

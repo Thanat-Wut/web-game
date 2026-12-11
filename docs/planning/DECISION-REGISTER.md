@@ -55,3 +55,12 @@ Supervisor ให้ **CONDITIONAL_GO** สำหรับเก็บ R00 บ�
 |P01/P04 · สิทธิ์ห้อง|ทดสอบเฉพาะตัวอย่างจำลองกับ transport จริง|ห้ามนำ fixture ไปเป็นระบบ Auth จริง การรับสัญญา v1, D03/D05–07 และ GO ของ R01 รอ Owner|
 
 ข้อมูลส่วนบุคคล quota บัญชี และเส้นทางเครื่องตัดออกจาก public baseline ไม่แก้ไข AGENTS.md การเปลี่ยนสถานะหลังจากนี้ให้บันทึกคำอนุมัติพร้อม commit ที่อ้างอิง
+
+## ADR-R01-01 · OWNER_APPROVED · 11 ธ.ค. 2026
+
+อ้าง Master Execution Order R01 §§1–6 ของ Project Owner รับ R00 และ R00-R เพื่อเริ่ม implementation เฉพาะ R01 ฐาน `985a2ea2d145294d69565542dd69a9ba0623721a` บน `codex/r01-foundation` ไม่ merge main คำอนุมัตินี้แทนส่วนรอ GO ของเอกสารเดิมเฉพาะรายการต่อไปนี้
+
+- D03/04/09d · Desktop 2–8 คน, Vue + Vite SPA, TypeScript, Node, Colyseus, PostgreSQL, Zod, Vitest, Playwright Chromium และ Edge หากมี ใช้ Vue SPA เพื่อให้ web กับ API อยู่ origin เดียว ไม่ต้องมี SSR
+- D05–07 · server-issued identity เฉพาะ 127.0.0.1, หนึ่งตัวละคร/บัญชีใน PostgreSQL ทดสอบ, session/ห้องในหน่วยความจำ Bomb Tag เปิดเฉพาะ lobby ไม่ให้เล่น
+- P01–04 · ใช้ส่วน R01 ของ CharacterSnapshotV1, owner, HTTP และ realtime v1 ที่ฐานข้างต้น สอง preset catalog-1, grant 15 วินาที, ป้องกัน replay และ server คุม roster/host/ready อนุมัติ dependencies ที่ประเมินหลัง revalidation และ 01A–01I ตาม matrix รวม migration ฐานทดสอบใหม่กับ regression ใน R01-PLAN ห้ามแตะฐานจริง
+- เก็บผลที่ผ่าน public scan บน implementation branch เท่านั้น R02 และ Three.js ยังไม่เริ่ม ห้าม deploy หรือเปลี่ยน global tools

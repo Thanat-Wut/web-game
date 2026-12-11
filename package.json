@@ -1,0 +1,42 @@
+{
+  "name": "multiplayer-game-hub",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.24.0"
+  },
+  "packageManager": "pnpm@11.29.1",
+  "scripts": {
+    "lint": "eslint apps packages tests scripts --max-warnings 0",
+    "typecheck": "vue-tsc --noEmit",
+    "test:unit": "vitest run packages apps",
+    "db:migrate:test": "node apps/server/src/db/migrate.ts",
+    "test:integration": "vitest run tests/integration --no-file-parallelism --testTimeout 45000",
+    "build": "tsc -p tsconfig.server.json && vite build apps/web",
+    "test:e2e": "playwright test",
+    "start:test": "node dist/apps/server/src/main.js"
+  },
+  "dependencies": {
+    "@colyseus/core": "0.18.30",
+    "@colyseus/ws-transport": "0.18.5",
+    "@colyseus/schema": "5.0.53",
+    "@colyseus/sdk": "0.18.10",
+    "pg": "8.23.1",
+    "zod": "4.6.7",
+    "vue": "3.5.47"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.4",
+    "@types/pg": "8.23.1",
+    "@vitejs/plugin-vue": "6.1.1",
+    "vite": "8.4.2",
+    "typescript": "6.0.3",
+    "vue-tsc": "3.4.1",
+    "vitest": "5.1.2",
+    "eslint": "10.16.0",
+    "@eslint/js": "10.0.1",
+    "eslint-plugin-vue": "10.13.0",
+    "vue-eslint-parser": "10.5.1",
+    "typescript-eslint": "8.75.0"
+  }
+}

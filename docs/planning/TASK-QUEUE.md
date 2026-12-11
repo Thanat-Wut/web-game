@@ -26,3 +26,5 @@
 |P1 · 05–06|ตรวจ contract และปรับ R01-PLAN|04|DONE|
 |P2 · 07|review, ตรวจ recovery, ส่ง branch และรายงาน|04–06|DONE|
 |Gate|R01 foundation|คำอนุมัติเจ้าของใหม่|NOT_AUTHORIZED|
+
+- R01 M1 · 2026-12-11 05:07:27 UTC · codex/r01-foundation · HEAD ก่อน checkpoint 985a2ea2d145294d69565542dd69a9ba0623721a · ผ่าน build, typecheck, 4 unit tests และ audit 303 dependencies ไม่พบ advisory ใช้ Node 24.24.0 กับ pnpm 11.29.1 แยกใน workspace ติดเงื่อนไขอายุ Playwright 1.66.0 จึงพักการติดตั้ง · ถัดไป M2 เริ่มฐานทดสอบ 127.0.0.1 และรัน db:migrate:test

@@ -44,3 +44,5 @@
 - ตรวจเสร็จตาม [RR01–RR12](../testing/R00-R-ACCEPTANCE-MATRIX.md) [ผล 13/13](../evidence/R00-R-RESULTS.json) หลังทบทวนอิสระ ทดสอบซ้ำใน clone แยกแล้ว มีข้อจำกัดเรื่องการจอง native seat และยังไม่มี browser/DB จริง
 - ไม่ต้องทำ R00 ใหม่ หากไม่มีสำเนา local ใช้ `git clone -b codex/r00-readiness https://github.com/Thanat-Wut/web-game.git` ในตำแหน่งว่าง ตรวจ `git fsck --full`, `git status --short --branch`, HEAD และ main ก่อนดำเนินการ ตรวจ usage ที่บัญชีปัจจุบันใหม่และเว้นสำรอง 5–10% โดยไม่บันทึกค่าบัญชีต่อสาธารณะ
 - **ถัดไป** Supervisor ตรวจ [รายงาน](../reports/R00-R-SUPERVISOR-REPORT.md) และ Owner ตัดสิน GO, base commit, stack และ scope ตามทะเบียน ไม่มีงาน R01 ที่ได้รับอนุมัติ ห้าม merge หรือ deploy จาก checkpoint นี้
+
+- R01 M1 · 2026-12-11 05:07:27 UTC · codex/r01-foundation · HEAD ก่อน checkpoint 985a2ea2d145294d69565542dd69a9ba0623721a · ผ่าน build, typecheck, 4 unit tests และ audit 303 dependencies ไม่พบ advisory ใช้ Node 24.24.0 กับ pnpm 11.29.1 แยกใน workspace ติดเงื่อนไขอายุ Playwright 1.66.0 จึงพักการติดตั้ง · ถัดไป M2 เริ่มฐานทดสอบ 127.0.0.1 และรัน db:migrate:test

@@ -28,3 +28,5 @@
 - เสร็จแล้วทั้งการเก็บ baseline สาธารณะ ตรวจชุด runtime แยก ทำ POC ตรวจอิสระและปรับแผน พบข้อจำกัดการคืนที่นั่งหลังเพิกถอน ดู [รายงาน POC](../reports/COLYSEUS-POC-REPORT.md) และ [รุ่นที่ตรวจ](../security/RUNTIME-SECURITY-BASELINE.md)
 - ผ่าน 13/13 กรณีใน POC และตรวจซ้ำใน checkout ใหม่แล้ว ไม่มีผลรับรอง AC สำหรับระบบจริง ยังไม่สร้าง app, DB หรือ branch R01
 - ขั้นถัดไปให้ Supervisor พิจารณาแผนและข้อจำกัด Owner ต้องอนุมัติขอบเขตและ base commit ก่อนเริ่มงาน สิทธิ์อัปเกรดส่วนกลาง การ merge และ deploy ยังไม่รวมในรอบนี้
+
+- R01 M1 · 2026-12-11 05:07:27 UTC · codex/r01-foundation · HEAD ก่อน checkpoint 985a2ea2d145294d69565542dd69a9ba0623721a · ผ่าน build, typecheck, 4 unit tests และ audit 303 dependencies ไม่พบ advisory ใช้ Node 24.24.0 กับ pnpm 11.29.1 แยกใน workspace ติดเงื่อนไขอายุ Playwright 1.66.0 จึงพักการติดตั้ง · ถัดไป M2 เริ่มฐานทดสอบ 127.0.0.1 และรัน db:migrate:test
