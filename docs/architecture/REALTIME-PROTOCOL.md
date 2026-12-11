@@ -24,6 +24,8 @@ R00-D · 11 ธ.ค. 2026 · **PROPOSED v1** ตาม [Decision Register](../pl
 
 หลักฐานระดับรุ่นที่เสนอ ตรวจไฟล์จาก archive ทางการตาม dist.tarball ใน npm ด้วย curl และ tar อ่านจาก stream โดยไม่ติดตั้งหรือรันแพ็กเกจ [@colyseus/sdk 0.18.10](https://registry.npmjs.org/@colyseus/sdk/0.18.10) ใน `package/src/Client.ts` บรรทัด 316–320 และ 460–493 ยืนยันการประกอบ query ข้างต้น ส่วน `package/src/Room.ts` บรรทัด 831 ตรวจ reconnection.enabled และ [@colyseus/core 0.18.30](https://registry.npmjs.org/@colyseus/core/0.18.30) ใน `package/src/Room.ts` บรรทัด 276–277 ตั้ง autoDispose เริ่มต้นเป็น true ข้อเท็จจริงเหล่านี้ยังไม่พิสูจน์พฤติกรรมของระบบที่เชื่อมต่อจริง
 
+**ข้อค้นพบ R00-R สำหรับ 01E** [การทดลองกับ SDK และ transport](../reports/COLYSEUS-POC-REPORT.md) ยืนยันการตรวจซ้ำสองชั้นใน Node แบบ loopback เมื่อเพิกถอนก่อน upgrade สิทธิ์ต้องหยุดทันที แต่ที่นั่งภายใน framework อาจถูกนับต่อจนหมด native TTL ให้ตรวจทั้งสองชั้นก่อนตอบว่าว่าง จำกัดการลองซ้ำและทดสอบว่าคืนที่นั่งเอง บังคับไม่ให้ connection ที่ยังไม่ sync เป็นสมาชิก และล้าง pending เมื่อ sync สำเร็จ การลอง resume ที่ไม่สำเร็จต้องไม่เปลี่ยนเวลา grace เดิม ข้อเสนอนี้รอการตรวจ browser และการอนุมัติเวอร์ชันสัญญา
+
 ## 2. สัญญาข้อความ v1
 
 ใช้ WebSocket หนึ่ง connection ต่อผู้เล่น ให้ Colyseus ระบุชื่อ message และ room จาก connection โดยตรง ใช้ typed messages สำหรับคำสั่งและ full state ไม่มีช่อง sync ซ้ำอีกชุด ห้าม client ส่ง type, roomId หรือผู้กระทำซ้ำใน body เซิร์ฟเวอร์ตรวจขนาดก่อน decode จากนั้นตรวจ schema แบบปิดทั้ง object และ nested fields ไม่แปลงชนิดโดยปริยาย ปฏิเสธค่าที่ไม่ finite, array แทน object, field เกิน, ชื่อข้อความไม่รู้จัก และ version ที่ไม่ใช่ 1

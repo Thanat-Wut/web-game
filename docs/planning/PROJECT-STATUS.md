@@ -1,8 +1,8 @@
 # Multiplayer Game Hub • สถานะโครงการ
 
-11 ธ.ค. 2026 · R00 · G ปิดรอบ · **READY_FOR_SUPERVISOR_REVIEW**
+11 ธ.ค. 2026 · R00-R · **CONDITIONAL_GO** สำหรับ readiness เท่านั้น · R01 NOT_AUTHORIZED
 
-Owner อนุมัติการสำรวจ วิจัย ออกแบบ และตรวจเอกสาร R00 ตาม Master Execution Order เท่านั้น ดู [คิวงาน](TASK-QUEUE.md) และ [จุดกู้คืน](SESSION-CHECKPOINT.md)
+ใช้ [repository สาธารณะ](https://github.com/Thanat-Wut/web-game) main เก็บ baseline ส่วน codex/r00-readiness เป็น branch ส่งตรวจ ดู [คิวงาน](TASK-QUEUE.md) และ [จุดกู้คืน](SESSION-CHECKPOINT.md)
 
 ## Baseline ก่อนสร้างเอกสาร
 
@@ -11,11 +11,18 @@ Owner อนุมัติการสำรวจ วิจัย ออกแ
 - Windows NT 10.0.26300 x64, PowerShell 7.6.9, Node v24.16.0, npm 11.13.0, pnpm 11.25.0, Docker CLI 29.7.2, Python 3.14.7 จาก --version ยังไม่ตรวจ daemon หรือรัน container ไม่พบ psql, sqlite3, tsc, vitest, playwright, yarn บน PATH จาก Get-Command
 - เสนอเครื่องอ้างอิง Windows x64, RAM 16 GiB, GPU แยก, Chrome และ Edge ต้องบันทึกสภาพแวดล้อมทดสอบจริงเมื่อวัดผล
 
-## สถานะงาน
+## สถานะ R00 เดิมก่อนเชื่อม Git
 
 - **เสร็จแล้ว** สำรวจเครื่องและข้อจำกัด เปรียบเทียบเทคโนโลยี ออกแบบระบบ ตัวละคร เกม เครือข่าย ความปลอดภัย UX และการทดสอบ จัดทำแผน R01 รับผลตรวจอิสระและแก้ข้อขัดแย้งแล้ว ดู [รายงานและสารบัญ 22 ไฟล์](../reports/R00-SUPERVISOR-REPORT.md)
-- **กำลังทำ** ไม่มีงานออกแบบ R00 ค้าง รอ Supervisor ตรวจข้อเสนอ
-- **ค้างตัดสินใจ** D01 ชื่อจริง, D09a–d โฮสต์ งบ การเข้าถึง asset และเบราว์เซอร์ รวมถึงวิธี Auth จริงและการจัดเก็บ source ตรวจ [Decision Register](DECISION-REGISTER.md)
+- **กำลังทำ** ไม่มีงานออกแบบ R00 ค้าง Supervisor อนุญาต R00-R แล้ว
+- **ค้างตัดสินใจ** D01 ชื่อจริง, D09a–d โฮสต์ งบ การเข้าถึง asset และเบราว์เซอร์ รวมถึงวิธี Auth จริง ตรวจ [Decision Register](DECISION-REGISTER.md)
 - **ข้อกั้น** ไม่มีข้อกั้นการส่งเอกสาร R00 ยังขาด GO สำหรับ R01 ต้องเลือกเครื่องมือที่แก้ช่องโหว่ก่อนติดตั้ง และพิสูจน์การผูกสิทธิ์ Colyseus ก่อนรับ lobby ตาม [Threat Model](../security/THREAT-MODEL.md)
 - **การตรวจ** ตรวจเฉพาะเอกสารและหลักฐานอ้างอิง ดู [วิธีตรวจซ้ำ](../evidence/R00-VERIFICATION.md) ทุก AC ของผลิตภัณฑ์ NOT_RUN
 - **ขั้นถัดไป** Supervisor ทบทวนข้อเสนอ R00 แล้วให้ Owner ระบุการตัดสินใจใน [แผน R01](R01-PLAN.md) ก่อนเริ่มงานรอบใหม่
+
+## สถานะล่าสุด R00-R
+
+- สาขาปัจจุบัน codex/r00-readiness ฐาน main [2acfeab](https://github.com/Thanat-Wut/web-game/commit/2acfeab8aaacae5c26966b928c1ac1577471ce95) และ [หลักฐาน 0ed9655](https://github.com/Thanat-Wut/web-game/commit/0ed9655f621d4e4f9d1c38ff9dc6dfe618286497) ตรวจ SHA ล่าสุดด้วย git rev-parse HEAD และ git ls-remote origin refs/heads/codex/r00-readiness
+- เสร็จแล้วทั้งการเก็บ baseline สาธารณะ ตรวจชุด runtime แยก ทำ POC ตรวจอิสระและปรับแผน พบข้อจำกัดการคืนที่นั่งหลังเพิกถอน ดู [รายงาน POC](../reports/COLYSEUS-POC-REPORT.md) และ [รุ่นที่ตรวจ](../security/RUNTIME-SECURITY-BASELINE.md)
+- ผ่าน 13/13 กรณีใน POC และตรวจซ้ำใน checkout ใหม่แล้ว ไม่มีผลรับรอง AC สำหรับระบบจริง ยังไม่สร้าง app, DB หรือ branch R01
+- ขั้นถัดไปให้ Supervisor พิจารณาแผนและข้อจำกัด Owner ต้องอนุมัติขอบเขตและ base commit ก่อนเริ่มงาน สิทธิ์อัปเกรดส่วนกลาง การ merge และ deploy ยังไม่รวมในรอบนี้

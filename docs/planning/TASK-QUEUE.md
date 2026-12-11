@@ -13,3 +13,16 @@
 |G|P0|B–F|Lead · planning/*|roadmap, task packets และ gate R01|DONE|
 |H|P1|B–F, รวมผลเมื่อ G เสร็จ|Reviewer อ่านอย่างเดียว, Lead รวมผล|ค้นหาความขัดแย้งและทบทวนความซับซ้อน|DONE|
 |I|P0|G และผล review ที่มี|Lead · evidence/*, reports/* และ planning/*|ตรวจส่งมอบและจุดกู้คืนสุดท้าย|DONE|
+
+## R00-R • Supervisor CONDITIONAL_GO
+
+งานก่อนหน้านี้เป็นบันทึก R00 เท่านั้น กำหนดให้ Lead ดูแล branch codex/r00-readiness, docs และ poc/colyseus แยกจากผลิตภัณฑ์ ผู้ตรวจอิสระอ่านอย่างเดียว
+
+|ลำดับ|งาน|ต้องรอ|สถานะ|
+|---|---|---|---|
+|P0 · 01|ความปลอดภัย public, initial commit และ remote main|R00|DONE|
+|P0 · 02–03|ทบทวน stack, รุ่นแก้ไข, lock และ runtime แยก|01|DONE|
+|P0 · 04|ทดสอบ Colyseus ผ่าน HTTP/WS จริง|03|DONE|
+|P1 · 05–06|ตรวจ contract และปรับ R01-PLAN|04|DONE|
+|P2 · 07|review, ตรวจ recovery, ส่ง branch และรายงาน|04–06|ACTIVE|
+|Gate|R01 foundation|คำอนุมัติเจ้าของใหม่|NOT_AUTHORIZED|

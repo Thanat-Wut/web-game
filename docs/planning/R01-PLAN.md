@@ -1,6 +1,6 @@
 # R01 Implementation Plan • ห้องทดสอบสองบัญชี
 
-**PROPOSED · ยังไม่อนุมัติให้เริ่ม** เจ้าของแผน Lead Engineering · ฐาน greenfield ไม่มี commit · [ขอบเขตไฟล์และผู้ตรวจ](AGENT-TASK-MATRIX.md)
+**PROPOSED · ยังไม่อนุมัติให้เริ่ม** เจ้าของแผน Lead Engineering · ฐาน main มีประวัติ R00 แล้ว แผนฉบับนี้อยู่บน codex/r00-readiness · [ขอบเขตไฟล์และผู้ตรวจ](AGENT-TASK-MATRIX.md)
 
 **เป้าหมาย** ให้ผู้ใช้สองคนใน browser context แยกกันบันทึกตัวละครจาก preset โหลดกลับหลัง refresh และ server restart เข้าห้องเดียวกัน เห็น roster และ ready ที่ server ยืนยัน แล้วออกได้โดยข้อมูลไม่รั่ว
 
@@ -8,11 +8,19 @@
 
 ## จุดเริ่มที่ต้องมี GO
 
-- [ ] Owner บันทึกขอบเขต D03–D07, P01–P04 ตามส่วน R01, อนุญาตวิธีเก็บ source, dependency, local test DB และ browser สำหรับทดสอบ รายละเอียดอยู่ใน [ทะเบียน](DECISION-REGISTER.md) หากยังไม่กำหนดวิธีใช้ Git ห้าม init โดยถือว่าอนุมัติแล้ว
+- [ ] Owner บันทึกขอบเขต D03–D07, P01–P04 ตามส่วน R01, อนุญาต dependency, local test DB และ browser สำหรับทดสอบ รายละเอียดอยู่ใน [ทะเบียน](DECISION-REGISTER.md) เมื่อได้รับ GO จึงสร้าง codex/r01-foundation จาก commit ที่ Owner ระบุหลังตรวจต้นทาง ห้ามแยกจาก branch ที่ยังไม่ผ่านเกณฑ์เอง
 - [ ] ตรวจตำแหน่งโครงการ, AGENTS.md, เอกสารที่อนุมัติ, งานคงค้าง, branch/HEAD จริงอีกครั้งก่อนแตะไฟล์ แยกข้อมูลทดสอบจากข้อมูลจริง ระบุ root ที่แก้ได้กับผู้เขียนต่อไฟล์ตาม matrix
 - [ ] ตรวจ advisory และแหล่งเผยแพร่ซ้ำ เสนอ Node 24.24.0, pnpm 11.29.1 และ PostgreSQL 18.7 เป็นจุดเริ่มตรวจ ระบุ exact versions, digest ถ้าใช้ image, license และ scripts ทั้งชุดที่ขออนุมัติ ห้ามติดตั้งด้วยคู่เดิมเพื่อทดลองให้ผ่าน
 
 **ไม่รวม** 3D, model download, animation, physics, match runtime, reconnect grace, คะแนน, เกมจริง, auth ผู้ใช้ภายนอก, LAN, tunnel, cloud, deploy, CI ภายนอก หรือการซื้อบริการ หากพบว่า adapter ต้องเปลี่ยนสัญญาหรือ dependency ให้หยุดส่วนนั้นและเสนอทางเลือกพร้อมผลกระทบ
+
+## ขอบเขตส่งมอบและลำดับสาธิต
+
+ให้ทดสอบด้วยสอง browser context อิสระ เปิดหน้าเดียวกันในเครื่อง แต่ละคนสร้าง dev session ตั้งชื่อ เลือกหนึ่งในสอง preset และกดบันทึก อ่านค่าที่โหลดกลับแล้ว refresh ให้ A สร้างห้องจาก catalog ที่ระบุว่าทดลอง lobby เท่านั้น B กรอกรหัส เห็นชื่อและชุดทั้งสองคน เมื่อกดพร้อมให้รอการยืนยันจาก server เปลี่ยนเจ้าห้องเมื่อ A ออก ปิดห้องเมื่อ B ออก เริ่ม server ใหม่แล้วทั้งคู่กลับมาเห็นตัวละครที่บันทึกไว้
+
+- สัญญาร่วมที่ต้องรับก่อนเขียน client คือ CharacterSnapshotV1 กับ owner view, HTTP v1 ของ session/characters/games/rooms และ realtime v1 เฉพาะ OPEN, CLOSED และ start rejection ระบุผู้แก้ใน [matrix](AGENT-TASK-MATRIX.md)
+- เส้นทางวิกฤต 01A → 01B → 01C → 01D → 01E → 01G → 01H → 01I เริ่ม 01F หลัง 01B แต่รอข้อมูลจริงจาก D/E ก่อนรวมที่ G ทดสอบผ่านสิทธิ์ก่อนเพิ่มงานตกแต่ง
+- ใช้ [ผล POC](../reports/COLYSEUS-POC-REPORT.md) เป็นกรณีอ้างอิง ห้าม import poc/ เข้าผลิตภัณฑ์ ห้ามเก็บ node_modules หรือค่าลับใน Git แยก root workspace และ lockfile ออกจาก POC โดยกำหนด workspace globs เฉพาะ apps และ packages ที่สร้างจริง
 
 ## ลำดับงานที่ทำซ้ำได้หลัง GO
 
@@ -41,6 +49,8 @@
 
 - [ ] ให้ server ลงทะเบียน bomb-tag แบบ lobbyEnabled=true, playable=false ตรวจจำกัด capacity และ private join ก่อนเปิดรับสมาชิกจริง ทดสอบ SDK ที่ pin กับ cookie, CSRF, Origin, session binding ทั้ง matchmaking และ upgrade
 - [ ] ใช้สิทธิ์ครั้งเดียวแล้วลองซ้ำจากบัญชีเดิมและบัญชีอื่น ลองคัดลอก URL, เรียก generic matchmaking, ข้าม sync และรอครบ 15,000 ms ยืนยันว่าไม่มี grant/session secret ใน URL หรือ log และไม่มีสมาชิกค้าง หากผูก transport กับ session ไม่ได้ให้หยุด
+- [ ] ตรวจ browser ส่ง cookie แบบ same-origin ผ่าน HTTP และ upgrade จริง ใช้ sessionId ของ transport เดี่ยว ๆ ไม่ได้ ปิด default routes รวม reconnect และห้ามใช้ cookie/token ใน URL ทดสอบ session ถูก revoke ก่อน/หลัง upgrade และกรณี sync ช้า
+- [ ] จำลอง abandoned transport seat ขณะคนรอเต็มห้อง ต้องไม่รับเกิน 8 และไม่ค้างถาวร หาก platform คืนสิทธิ์แล้วแต่ transport ยัง lock ให้แสดงสถานะรอชั่วคราวและระยะ retry ที่จำกัด รอผลทดสอบ return-to-capacity ก่อนรับ 01E ห้ามทิ้ง grant/room ใหม่เมื่อเกิด timeout
 - [ ] เปิด A/B คนละ context ยืนยัน host และ roster ทั้งคู่ กด ready/unready และส่งซ้ำ ทดสอบ non-host start → FORBIDDEN, host start → GAME_UNAVAILABLE ไม่มี match ถูกสร้าง
 - [ ] ใช้ client จริงเพิ่มจำนวนถึง 7 แข่งเข้าอีก 2 คน รับหนึ่งคน ทดสอบรหัสผิด host ออกและหลุด คืนที่นั่งทันทีใน R01 ออกคนสุดท้ายแล้วตรวจ directory, timer และ socket เป็นศูนย์
 
@@ -54,6 +64,14 @@
 
 - [ ] QA รันชุดต่อไปนี้จาก project root ด้วยค่าทดสอบที่ผ่านการตรวจ ไม่มีการดึงแพ็กเกจเฉพาะกิจจาก npx หรือ dlx
 - [ ] ส่งหลักฐานแยก AC01–05, AC09, AC11, AC14, AC17, AC19 เฉพาะขอบเขตรอบนี้ ระบุส่วนที่ยังไม่รับรองและข้อผิดพลาดจริง Reviewer ตรวจ T01–T13 ตามส่วนที่มีแล้ว จากนั้น Supervisor ส่งข้อเสนอให้ Owner
+
+## วิธีเริ่มในเครื่องและการกู้คืนหลัง GO
+
+1. ตรวจ `git status --short --branch`, `git rev-parse HEAD`, `git remote -v` เทียบ commit ที่ได้รับอนุมัติและตรวจความว่างพอร์ต 3100/5432 หากมีงานคนอื่นให้แยก checkout หรือหยุดเฉพาะส่วนนั้น
+2. ใช้ [runtime ที่อนุมัติหลังตรวจซ้ำ](../security/RUNTIME-SECURITY-BASELINE.md) กำหนดค่าจริงใน environment เฉพาะ process ฝั่ง server ได้แก่ APP_MODE=test, HOST=127.0.0.1, PORT=3100, PUBLIC_ORIGIN=http://127.0.0.1:3100, TEST_DATABASE_URL ชี้ฐานสังเคราะห์ชื่อ game_hub_test และ SESSION_SECRET สุ่มเฉพาะการรัน ห้ามส่ง URL หรือ secret ให้ Vite ตรวจชื่อ DB, host และ role ก่อน migrate ห้าม fallback ไประบบจริง
+3. ใช้ตารางคำสั่งตามลำดับเมื่อ scaffold เสร็จแล้ว ให้บริการหน้าเว็บผ่าน Node origin เดียวกันหลัง build เปิดสอง context อิสระเพื่อเดินตามขั้นสาธิต สิ้นสุดการสาธิตให้ shutdown เฉพาะ process ที่เริ่มเอง
+4. เมื่อล้มเหลว เก็บ commit, คำสั่งและผลที่ล้างข้อมูลลับ แยกชั้น runtime, DB, session, matchmaking และ upgrade ตรวจ log ตาม requestId หาก migration ค้างให้หยุด writes ตรวจ ledger และกู้จาก snapshot ฐานทดสอบใน DB แยกก่อนลองใหม่ หาก lock ไม่ตรงให้ทบทวน diff ห้ามสร้าง lock ใหม่เพื่อหลบข้อผิดพลาด
+5. โหลด checkpoint, ตรวจ branch/HEAD และไฟล์ที่มีเจ้าของอีกครั้งก่อนทำต่อ รันกรณีที่เคยล้มเหลวและ regression ที่เกี่ยวข้องก่อนส่งต่อ ห้ามปิด AC จาก POC หรือรัน browser เดียว
 
 ## คำสั่งเป้าหมายหลัง scaffold เท่านั้น
 

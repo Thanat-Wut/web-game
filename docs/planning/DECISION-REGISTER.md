@@ -33,7 +33,7 @@ Web ใช้ Vue + Vite + TypeScript แบบ SPA, Node หนึ่ง proces
 |---|---|---|---|
 |P01|PROPOSED|Architect เสนอรับ [สัญญา Character](../architecture/CHARACTER-CONTRACT.md), [HTTP](../architecture/DATA-MODEL.md) และ [Realtime](../architecture/REALTIME-PROTOCOL.md) v1 เฉพาะส่วน R01 แยก accountId, playerId และ characterId ไม่ยอมให้นำ sessionId มาแทนสิทธิ์|ก่อนสร้าง schema หรือ client ให้ระบุ revision เอกสารที่รับและวิธีปฏิเสธ version อื่น AC02/14|
 |P02|PROPOSED|Tooling เสนอ Node 24.24.0, pnpm 11.29.1 และชุด dependency ที่ประเมินแล้วแทนคู่ในเครื่อง ตรวจ advisory ซ้ำก่อน pin|ก่อนติดตั้งให้รับรองรายการ exact รวม minor PostgreSQL, image digest หากใช้ และชุด lint ที่เสนอใน Technology Evaluation §5 ถ้ารุ่นเปลี่ยนให้ทบทวนใหม่ AC19|
-|P03|PROPOSED|Lead เสนอ [ขอบเขต R01](R01-PLAN.md) ในเครื่องกับ DB สำหรับทดสอบเท่านั้น แบ่งสิทธิ์ตาม [matrix](AGENT-TASK-MATRIX.md)|ก่อนเริ่ม R01 ต้องมี GO ระบุขอบเขตและวิธีจัดเก็บประวัติ source เพราะยังไม่มี Git|
+|P03|PROPOSED|Lead เสนอ [ขอบเขต R01](R01-PLAN.md) ในเครื่องกับ DB สำหรับทดสอบเท่านั้น แบ่งสิทธิ์ตาม [matrix](AGENT-TASK-MATRIX.md)|ก่อนเริ่ม R01 ต้องมี GO ระบุขอบเขตและ base commit วิธีจัดเก็บยืนยันใน R00-R ด้านล่าง|
 |D09a|OPEN|Owner/Ops เลือก host, region, งบรายเดือนและเพดาน traffic จากค่าประมาณและผล load|ก่อน staging หรือ R06 แล้วแต่ว่าอะไรมาก่อน|
 |D09b|OPEN|Owner/Security เลือก OIDC provider, ผู้เข้าได้, อายุข้อมูล, account deletion, backup และการ revoke เสนอ allowlist เพื่อน + รหัสห้อง|ก่อนทดสอบกับคนนอกเครื่อง AC19/20|
 |D09c|OPEN|Owner/Avatar เลือกผู้ผลิต asset, ขอบเขต redistributable, attribution และพื้นที่เก็บ|ก่อนรับ asset จริง R02|
@@ -42,3 +42,16 @@ Web ใช้ Vue + Vite + TypeScript แบบ SPA, Node หนึ่ง proces
 |P05|PROPOSED|Character เสนอ catalog-1 แบบข้อมูลก่อน ย้ายเป็น catalog-2 พร้อมเพิ่ม revision หนึ่งครั้งเมื่อมีภาพจริง|R02 ทดสอบ migration แล้วขอ GO ก่อนใช้ คง ID และทำ AC12 หลังย้าย|
 
 การอนุมัติ R01 ไม่ถือว่าอนุมัติการซื้อ การเผยแพร่ หรือเกมทั้งสองโดยอัตโนมัติ หากเลือกต่างจากตาราง ให้เพิ่มระเบียนอ้างคำอนุมัติพร้อมผลต่อเจ้าของใน matrix ปรับตัวอย่างและ AC ที่เกี่ยวข้องก่อนเริ่มงาน
+
+## R00-R · สถานะเพิ่ม 11 ธ.ค. 2026
+
+Supervisor ให้ **CONDITIONAL_GO** สำหรับเก็บ R00 บน GitHub, ทบทวนรุ่น, ทดสอบ POC แยกในเครื่อง และเตรียมแผน R01 ตาม Supervisor Execution Order R00-R เจ้าของสั่งให้ใช้ [repository สาธารณะ](https://github.com/Thanat-Wut/web-game) และ push baseline กับ branch ส่งตรวจเท่านั้น
+
+|เรื่อง|Supervisor|Owner / ผลต่อขั้นถัดไป|
+|---|---|---|
+|D04 · Vue, Vite, TypeScript, Three.js, Node.js, Colyseus, PostgreSQL, Zod, Vitest, Playwright|SUPERVISOR_RECOMMENDED|ยังไม่ใช่ OWNER_APPROVED สำหรับผลิตภัณฑ์ Nuxt ยังคงเป็นทางเลือกตามประวัติ D04|
+|P02 · [รุ่นและความเสี่ยง](../security/RUNTIME-SECURITY-BASELINE.md)|แยกชุดทดลองได้ตามขอบเขต R00-R|อนุญาตเฉพาะ POC ชั่วคราว การ pin จริงของ R01 ยัง OPEN ห้ามอัปเกรดระบบโดยปริยาย|
+|P03 · Git|main เก็บ baseline ที่ตรวจแล้ว, codex/r00-readiness ใช้ตรวจรอบนี้|วิธีเก็บ source ได้ข้อยุติตามคำสั่งครั้งนี้ สงวน codex/r01-foundation สำหรับ GO ใหม่ feature branch ต่อขอบเขตเมื่อจำเป็น ห้าม force push และห้าม merge งานที่ยังไม่รับ|
+|P01/P04 · สิทธิ์ห้อง|ทดสอบเฉพาะตัวอย่างจำลองกับ transport จริง|ห้ามนำ fixture ไปเป็นระบบ Auth จริง การรับสัญญา v1, D03/D05–07 และ GO ของ R01 รอ Owner|
+
+ข้อมูลส่วนบุคคล quota บัญชี และเส้นทางเครื่องตัดออกจาก public baseline ไม่แก้ไข AGENTS.md การเปลี่ยนสถานะหลังจากนี้ให้บันทึกคำอนุมัติพร้อม commit ที่อ้างอิง
