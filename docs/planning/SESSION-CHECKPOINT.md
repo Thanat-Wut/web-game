@@ -52,3 +52,5 @@
 - R01 M3 · 2026-12-11 05:16:30 UTC · codex/r01-foundation · HEAD ก่อน checkpoint 79e4c03dcff9b574c1669dd921a136c460beeebc · 01E ผ่าน integration 2/2 รวม cookie-bound WS, 8+1, grant replay, รอ 15.5 s และ revoke โอน host ไม่มี gameplay · ถัดไป 01F/G เชื่อม platform.ts ที่ยังขาดจึง typecheck UI ไม่ผ่าน แล้วทดสอบ browser จริง
 
 - R01 M4 · 2026-12-11 05:23:27 UTC · codex/r01-foundation · HEAD ก่อน checkpoint 1212f39422be171378bf7675ff76bee0b0a8b767 · 01F/G ผ่าน Chromium และ Edge แยกสอง context รวม offline, conflict, restart ใน lobby และ login ใหม่ทั้งคู่ แก้ 01I เรื่อง native lock และ flood แล้ว integration 3/3, unit 4/4, lint/typecheck/build ผ่าน · ถัดไป 01H/I ตรวจ clean clone, scan, หลักฐานและรายงาน ทดสอบด้วย Playwright runtime ที่มีอยู่เพราะ 1.66.0 ยังติดเกณฑ์ 24 ชม.
+
+- R01 01H · 2026-12-11 05:27:27 UTC · codex/r01-foundation · HEAD ก่อน checkpoint c19fe6e4c84a9c61c076da5eb168e0d9241a6229 · checkout สะอาดที่ c19fe6e ผ่านครบด้วย runner เดิม จากนั้น Owner อนุมัติ Playwright 1.65.2 ตรึง dependency แล้ว audit 0/306 และ E2E Chromium 159 กับ Edge 158 ผ่าน 2/2 อัปเดตภาพหลักฐาน · ถัดไป 01I ตรวจ checkout ใหม่อีกครั้งด้วย dependency ที่อนุมัติ และส่งรายงาน

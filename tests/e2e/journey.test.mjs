@@ -1,6 +1,6 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {createRequire} from 'node:module'
+import {chromium} from '@playwright/test'
 import {fork} from 'node:child_process'
 import {once} from 'node:events'
 import {existsSync} from 'node:fs'
@@ -11,7 +11,6 @@ import {URL} from 'node:url'
 const {fetch}=globalThis
 import {setTimeout as delay} from 'node:timers/promises'
 
-const {chromium}=createRequire(import.meta.url)(process.env.HUB_PLAYWRIGHT_PATH||'@playwright/test')
 const origin='http://127.0.0.1:3100'
 const edge=!!process.env.HUB_EDGE||['ProgramFiles','ProgramFiles(x86)','LOCALAPPDATA'].some(key=>
   process.env[key]&&existsSync(join(process.env[key],'Microsoft/Edge/Application/msedge.exe')))

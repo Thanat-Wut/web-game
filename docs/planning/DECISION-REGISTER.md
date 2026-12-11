@@ -64,3 +64,7 @@ Supervisor ให้ **CONDITIONAL_GO** สำหรับเก็บ R00 บ�
 - D05–07 · server-issued identity เฉพาะ 127.0.0.1, หนึ่งตัวละคร/บัญชีใน PostgreSQL ทดสอบ, session/ห้องในหน่วยความจำ Bomb Tag เปิดเฉพาะ lobby ไม่ให้เล่น
 - P01–04 · ใช้ส่วน R01 ของ CharacterSnapshotV1, owner, HTTP และ realtime v1 ที่ฐานข้างต้น สอง preset catalog-1, grant 15 วินาที, ป้องกัน replay และ server คุม roster/host/ready อนุมัติ dependencies ที่ประเมินหลัง revalidation และ 01A–01I ตาม matrix รวม migration ฐานทดสอบใหม่กับ regression ใน R01-PLAN ห้ามแตะฐานจริง
 - เก็บผลที่ผ่าน public scan บน implementation branch เท่านั้น R02 และ Three.js ยังไม่เริ่ม ห้าม deploy หรือเปลี่ยน global tools
+
+### ADR-R01-02 · OWNER_APPROVED · 11 ธ.ค. 2026
+
+Owner อนุมัติให้ใช้ Playwright 1.65.2 ใน R01 แทน 1.66.0 ที่ยังไม่ผ่าน minimumReleaseAge 1440 นาที ตรวจ metadata ของ @playwright/test 1.65.2 เผยแพร่ 1 ธ.ค. 2026, Apache-2.0, Node ≥20 ตรึง Playwright กับ core รุ่นเดียวกัน ตรวจ lock และ audit ก่อนติดตั้ง ไม่ลดเงื่อนไขอายุ ไม่เปลี่ยน global environment
