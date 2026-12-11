@@ -1,6 +1,6 @@
 # R01 Implementation Plan • ห้องทดสอบสองบัญชี
 
-**PROPOSED · ยังไม่อนุมัติให้เริ่ม** เจ้าของแผน Lead Engineering · ฐาน main มีประวัติ R00 แล้ว แผนฉบับนี้อยู่บน codex/r00-readiness · [ขอบเขตไฟล์และผู้ตรวจ](AGENT-TASK-MATRIX.md)
+**R01 · รับ GO จาก Owner แล้ว** แผนตั้งต้นและ checklists ต่อไปนี้เก็บเป็นประวัติ ติดตามผลจริงที่ [รายงาน](../reports/R01-SUPERVISOR-REPORT.md) และ [เกณฑ์ตรวจรับ](../testing/ACCEPTANCE-MATRIX.md#r01) · [ขอบเขตไฟล์และผู้ตรวจ](AGENT-TASK-MATRIX.md)
 
 **เป้าหมาย** ให้ผู้ใช้สองคนใน browser context แยกกันบันทึกตัวละครจาก preset โหลดกลับหลัง refresh และ server restart เข้าห้องเดียวกัน เห็น roster และ ready ที่ server ยืนยัน แล้วออกได้โดยข้อมูลไม่รั่ว
 
@@ -65,7 +65,9 @@
 - [ ] QA รันชุดต่อไปนี้จาก project root ด้วยค่าทดสอบที่ผ่านการตรวจ ไม่มีการดึงแพ็กเกจเฉพาะกิจจาก npx หรือ dlx
 - [ ] ส่งหลักฐานแยก AC01–05, AC09, AC11, AC14, AC17, AC19 เฉพาะขอบเขตรอบนี้ ระบุส่วนที่ยังไม่รับรองและข้อผิดพลาดจริง Reviewer ตรวจ T01–T13 ตามส่วนที่มีแล้ว จากนั้น Supervisor ส่งข้อเสนอให้ Owner
 
-## วิธีเริ่มในเครื่องและการกู้คืนหลัง GO
+## ข้อเสนอการตั้งค่าเดิมก่อน implementation
+
+ให้ใช้ [คู่มือที่ทดสอบแล้ว](../../README.md) แทนการตั้งค่าด้านล่าง R01 ตรึง loopback และพอร์ต 3100/55432 อ่านคีย์ใน checkout ฝั่ง server เท่านั้นและปฏิเสธ TEST_DATABASE_URL หรือ DATABASE_URL จากภายนอก
 
 1. ตรวจ `git status --short --branch`, `git rev-parse HEAD`, `git remote -v` เทียบ commit ที่ได้รับอนุมัติและตรวจความว่างพอร์ต 3100/5432 หากมีงานคนอื่นให้แยก checkout หรือหยุดเฉพาะส่วนนั้น
 2. ใช้ [runtime ที่อนุมัติหลังตรวจซ้ำ](../security/RUNTIME-SECURITY-BASELINE.md) กำหนดค่าจริงใน environment เฉพาะ process ฝั่ง server ได้แก่ APP_MODE=test, HOST=127.0.0.1, PORT=3100, PUBLIC_ORIGIN=http://127.0.0.1:3100, TEST_DATABASE_URL ชี้ฐานสังเคราะห์ชื่อ game_hub_test และ SESSION_SECRET สุ่มเฉพาะการรัน ห้ามส่ง URL หรือ secret ให้ Vite ตรวจชื่อ DB, host และ role ก่อน migrate ห้าม fallback ไประบบจริง

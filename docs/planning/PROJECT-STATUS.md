@@ -1,5 +1,9 @@
 # Multiplayer Game Hub • สถานะโครงการ
 
+**R01 · READY_FOR_SUPERVISOR_REVIEW · 11 ธ.ค. 2026** บน `codex/r01-foundation` ยืนยัน source `3a85d1e` จาก GitHub checkout ใหม่แล้ว M1–M5 ผ่านเฉพาะ desktop loopback มีตัวละครถาวรและ lobby จริงสองบัญชี [เปิดใช้งาน](../../README.md) · [รายงาน](../reports/R01-SUPERVISOR-REPORT.md) · [ผลตรวจ](../evidence/R01/verification.md) รอ Supervisor ตรวจรับเท่านั้น R02 ยังไม่อนุมัติ
+
+## ประวัติ R00 และ R00-R
+
 11 ธ.ค. 2026 · R00-R · **READY_FOR_SUPERVISOR_REVIEW** · R01 NOT_AUTHORIZED
 
 [รายงานส่งตรวจ](../reports/R00-R-SUPERVISOR-REPORT.md) · [หลักฐาน RR01–RR12](../testing/R00-R-ACCEPTANCE-MATRIX.md)
@@ -38,3 +42,5 @@
 - R01 M4 · 2026-12-11 05:23:27 UTC · codex/r01-foundation · HEAD ก่อน checkpoint 1212f39422be171378bf7675ff76bee0b0a8b767 · 01F/G ผ่าน Chromium และ Edge แยกสอง context รวม offline, conflict, restart ใน lobby และ login ใหม่ทั้งคู่ แก้ 01I เรื่อง native lock และ flood แล้ว integration 3/3, unit 4/4, lint/typecheck/build ผ่าน · ถัดไป 01H/I ตรวจ clean clone, scan, หลักฐานและรายงาน ทดสอบด้วย Playwright runtime ที่มีอยู่เพราะ 1.66.0 ยังติดเกณฑ์ 24 ชม.
 
 - R01 01H · 2026-12-11 05:27:27 UTC · codex/r01-foundation · HEAD ก่อน checkpoint c19fe6e4c84a9c61c076da5eb168e0d9241a6229 · checkout สะอาดที่ c19fe6e ผ่านครบด้วย runner เดิม จากนั้น Owner อนุมัติ Playwright 1.65.2 ตรึง dependency แล้ว audit 0/306 และ E2E Chromium 159 กับ Edge 158 ผ่าน 2/2 อัปเดตภาพหลักฐาน · ถัดไป 01I ตรวจ checkout ใหม่อีกครั้งด้วย dependency ที่อนุมัติ และส่งรายงาน
+
+- R01 M5 · 2026-12-11 05:30:53 UTC · codex/r01-foundation · HEAD ก่อน checkpoint 3a85d1ea2c20aa6b3217e865a8d3f51aa603f85f · 01I ทบทวนซ้ำแล้ว ไม่มีผลล้มเหลวค้าง ตรวจ frozen install, lint, typecheck, unit 4/4, migration สองรอบ, integration 3/3, build, E2E 2/2 และ audit จาก clone ใหม่ครบ · ถัดไป Supervisor ตรวจรายงาน R01 และผลทดสอบ รอการตัดสินของ Owner ไม่มีสิทธิ์เริ่ม R02

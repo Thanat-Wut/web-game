@@ -1,4 +1,8 @@
-# Decision Register • R00
+# Decision Register • Multiplayer Game Hub
+
+สถานะปัจจุบันอยู่ท้ายไฟล์ใน ADR-R01-01 และ ADR-R01-02 ใช้การอนุมัติของ Owner เฉพาะ R01 ข้อเสนอ R00 ด้านล่างเก็บเป็นประวัติ
+
+## R00
 
 ใช้ฉบับนี้ที่ docs/planning ตามคำสั่ง Owner §10 เป็นแหล่งเดียว อ้าง [baseline](../../AGENTS.md) §1 และคำสั่ง R00 วันที่ 11 ธ.ค. 2026 อนุมัติเฉพาะกระบวนการออกแบบ ไม่มี ADR ที่ Owner รับรอง
 

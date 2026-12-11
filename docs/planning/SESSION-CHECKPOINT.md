@@ -1,6 +1,13 @@
 # Multiplayer Game Hub • บันทึกกู้คืน
 
-**R00-R** ดูสถานะล่าสุดท้ายไฟล์และ [คิว](TASK-QUEUE.md) ก่อนทำต่อ ส่วน R00 ด้านล่างเป็นประวัติ
+**R01 · READY_FOR_SUPERVISOR_REVIEW** ดู [คิว](TASK-QUEUE.md) และ [รายงาน](../reports/R01-SUPERVISOR-REPORT.md) ก่อนทำต่อ
+
+- Branch `codex/r01-foundation` ฐาน `985a2ea2d145294d69565542dd69a9ba0623721a` ตรวจ checkout ที่ `3a85d1ea2c20aa6b3217e865a8d3f51aa603f85f` ผ่านครบแล้ว ก่อน commit เอกสารส่งมอบ ตรวจ HEAD ที่ส่งด้วย `git fetch origin codex/r01-foundation` และ `git rev-parse FETCH_HEAD` เทียบ `git rev-parse HEAD` และ `git status --short --branch` ห้ามทับงานที่เปลี่ยนในเครื่อง
+- M1–M5/01A–01I ผ่าน ไม่มี test ค้าง แก้การตรวจ IP PostgreSQL, คืน native seat และควบคุม flood แล้ว ใช้ Playwright 1.65.2 ตาม Owner ฐานกับเว็บหยุดแล้ว ไม่บันทึกคีย์ใน Git
+- กู้ใน workspace ที่เตรียมไว้ด้วย `.\scripts\start-local.ps1` จาก root ต้องมี Node 24.24.0, pnpm 11.29.1, PostgreSQL 18.7 พอร์ต 3100 และ 55432 ติดตั้งแยกใน checkout ใหม่ตาม [README](../../README.md) ไม่ใช้ข้อมูลจริง ปิดเว็บก่อน E2E
+- ขั้นถัดไปให้ Supervisor สาธิตสองโปรไฟล์และพิจารณา R01 ไม่มี approval สำหรับ R02 หรือ production
+
+## ประวัติรอบก่อนหน้า
 
 ## R00 เดิม
 
@@ -54,3 +61,5 @@
 - R01 M4 · 2026-12-11 05:23:27 UTC · codex/r01-foundation · HEAD ก่อน checkpoint 1212f39422be171378bf7675ff76bee0b0a8b767 · 01F/G ผ่าน Chromium และ Edge แยกสอง context รวม offline, conflict, restart ใน lobby และ login ใหม่ทั้งคู่ แก้ 01I เรื่อง native lock และ flood แล้ว integration 3/3, unit 4/4, lint/typecheck/build ผ่าน · ถัดไป 01H/I ตรวจ clean clone, scan, หลักฐานและรายงาน ทดสอบด้วย Playwright runtime ที่มีอยู่เพราะ 1.66.0 ยังติดเกณฑ์ 24 ชม.
 
 - R01 01H · 2026-12-11 05:27:27 UTC · codex/r01-foundation · HEAD ก่อน checkpoint c19fe6e4c84a9c61c076da5eb168e0d9241a6229 · checkout สะอาดที่ c19fe6e ผ่านครบด้วย runner เดิม จากนั้น Owner อนุมัติ Playwright 1.65.2 ตรึง dependency แล้ว audit 0/306 และ E2E Chromium 159 กับ Edge 158 ผ่าน 2/2 อัปเดตภาพหลักฐาน · ถัดไป 01I ตรวจ checkout ใหม่อีกครั้งด้วย dependency ที่อนุมัติ และส่งรายงาน
+
+- R01 M5 · 2026-12-11 05:30:53 UTC · codex/r01-foundation · HEAD ก่อน checkpoint 3a85d1ea2c20aa6b3217e865a8d3f51aa603f85f · 01I ทบทวนซ้ำแล้ว ไม่มีผลล้มเหลวค้าง ตรวจ frozen install, lint, typecheck, unit 4/4, migration สองรอบ, integration 3/3, build, E2E 2/2 และ audit จาก clone ใหม่ครบ · ถัดไป Supervisor ตรวจรายงาน R01 และผลทดสอบ รอการตัดสินของ Owner ไม่มีสิทธิ์เริ่ม R02

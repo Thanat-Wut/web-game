@@ -1,5 +1,26 @@
 # เกณฑ์ตรวจรับ AC01–AC20 • PROPOSED
 
+## R01
+
+ผลเฉพาะขอบเขตที่ Owner อนุมัติเมื่อ 11 ธ.ค. 2026 ดู [คำสั่งและผลจาก checkout สะอาด](../evidence/R01/verification.md) และ [รายงาน](../reports/R01-SUPERVISOR-REPORT.md) เกณฑ์เดิมด้านล่างยังใช้กับรอบถัดไป
+
+|เกณฑ์|ผล R01|สิ่งที่ตรวจและหลักฐาน|
+|---|---|---|
+|AC01|PASS|[เบราว์เซอร์](../../tests/e2e/journey.test.mjs) บันทึก teal ฉบับ 1 โหลดซ้ำ เปลี่ยนเป็น coral ฉบับ 2 และกลับ teal ฉบับ 3 โดย ID เดิม ตรวจ owner view ทั้งก้อนหลัง restart|
+|AC02|PASS|[HTTP](../../tests/integration/data.test.ts) ไม่มี session ได้ 401 บัญชีอื่นอ่านหรือ PUT ได้ 404 และ[ใช้ตัวละครคนอื่นสร้างหรือเข้าห้อง](../../tests/integration/rooms.test.ts) ไม่ได้|
+|AC03|PASS|PUT พร้อมกันสำเร็จ 200 หนึ่งคำขอ อีกคำขอ 409 ส่งซ้ำไม่เพิ่ม revision ปฏิเสธ URL, ชนิดข้อมูลและ key เกิน [หน้าแก้ไข](../../tests/e2e/journey.test.mjs) ยังเก็บร่างเมื่อเกิด conflict|
+|AC04|PASS|[ภาพห้อง](../evidence/R01/lobby.png) สอง context ต่างคุกกี้ แสดงสองตัวละครและพร้อม/ยกเลิกตรงกัน เฉพาะ host เห็นรหัส [แยกห้อง](../../tests/integration/security.test.ts) ระหว่าง flood|
+|AC05|PASS|[RT1–2](../../tests/integration/rooms.test.ts) ผู้เล่น 7 คน มีสองรายแข่งจองที่ 8 ได้ 200/409 อย่างละหนึ่ง คนที่ 9 เข้าไม่ได้ ยืนยัน grant ใช้ครั้งเดียว ผิด Origin หรือคัดลอก seat ข้าม session ไม่ผ่าน non-host ได้ FORBIDDEN และ host ได้ GAME_UNAVAILABLE|
+|AC09|PASS|ออกเองและ revoke ถอดสมาชิก โอน host พร้อมรหัสไปยังผู้เข้าก่อนที่ยังอยู่ ไม่มี grace ใน R01|
+|AC11|PASS|คนสุดท้ายออกแล้วรหัสใช้ไม่ได้ [ตรวจ directory ว่าง](../../tests/integration/security.test.ts) และปิด socket ที่ไม่ sync ภายใน 5 วินาที ที่นั่งค้างใช้ซ้ำได้หลัง native TTL|
+|AC14|PASS|HTTP key เดิมต่างเนื้อหาได้ IDEMPOTENCY_CONFLICT, realtime ID ซ้ำเดิมรับ ack ซ้ำโดยไม่เปลี่ยนผล ต่างเนื้อหาได้ REQUEST_CONFLICT, version ผิดถูกปฏิเสธ|
+|AC17|PASS|หยุด Node ขณะอยู่ในห้อง UI แจ้งขาดการเชื่อมต่อ เริ่ม process ใหม่ เข้าบัญชีเดิมทั้งสองฝั่ง ตรวจค่าเท่าก่อนหยุด ไม่มีห้องเดิม|
+|AC19|PASS|[ผลตรวจ T01–T13](../reports/R01-SUPERVISOR-REPORT.md) ตรวจ dependency, provenance, CSP, bundle, secret และ regression หลังแก้สองข้อจากผู้ตรวจอิสระ|
+
+ผลนี้ไม่ครอบคลุม 3D, gameplay, match results, reconnect grace, ระบบบัญชีจริง หรือการเปิดให้ใช้ออนไลน์
+
+## เกณฑ์ตั้งต้นสำหรับทุกระยะ
+
 **สถานะผลิตภัณฑ์ทุกแถว NOT_RUN** รอบแรกคือจุดเริ่มตรวจ ส่วนรอบถัดไปเพิ่มหลักฐานที่ต้องใช้ก่อนปิดข้อ อ้าง [วิธีทดสอบและรูปแบบหลักฐาน](TEST-STRATEGY.md) ทุกกรณีต้องเทียบผลจริงกับผลคาดหวัง รวม negative paths
 
 |AC|รอบ|ผู้ตรวจและสิ่งที่ทำ|ผลที่ต้องเห็นและหลักฐานขั้นต่ำ|

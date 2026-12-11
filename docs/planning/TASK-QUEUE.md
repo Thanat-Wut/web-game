@@ -1,4 +1,8 @@
-# R00 • คิวตาม dependency
+# Multiplayer Game Hub • คิวงาน
+
+**R01** 01A–01I เสร็จและตรวจซ้ำที่ `3a85d1e` ไม่มีงาน implementation หรือ failed tests ค้างในรอบนี้ ลำดับถัดไปให้ Supervisor ตรวจ [หลักฐาน](../evidence/R01/verification.md) และ [ผลตรวจอิสระ](../security/R01-REVIEW.md) แล้วเสนอ Owner รับ R01 เท่านั้น ห้ามเริ่ม R02, merge หรือ deploy โดยอัตโนมัติ
+
+## ประวัติคิว R00
 
 งาน P0 ต้องครบก่อนปิดรอบ เริ่มงานพร้อมกันได้เมื่อไม่มีผู้เขียนทับไฟล์เดียวกัน ทุกเส้นทางอ้างจาก docs/ งานทั้งหมดเป็นเอกสาร
 
@@ -36,3 +40,5 @@
 - R01 M4 · 2026-12-11 05:23:27 UTC · codex/r01-foundation · HEAD ก่อน checkpoint 1212f39422be171378bf7675ff76bee0b0a8b767 · 01F/G ผ่าน Chromium และ Edge แยกสอง context รวม offline, conflict, restart ใน lobby และ login ใหม่ทั้งคู่ แก้ 01I เรื่อง native lock และ flood แล้ว integration 3/3, unit 4/4, lint/typecheck/build ผ่าน · ถัดไป 01H/I ตรวจ clean clone, scan, หลักฐานและรายงาน ทดสอบด้วย Playwright runtime ที่มีอยู่เพราะ 1.66.0 ยังติดเกณฑ์ 24 ชม.
 
 - R01 01H · 2026-12-11 05:27:27 UTC · codex/r01-foundation · HEAD ก่อน checkpoint c19fe6e4c84a9c61c076da5eb168e0d9241a6229 · checkout สะอาดที่ c19fe6e ผ่านครบด้วย runner เดิม จากนั้น Owner อนุมัติ Playwright 1.65.2 ตรึง dependency แล้ว audit 0/306 และ E2E Chromium 159 กับ Edge 158 ผ่าน 2/2 อัปเดตภาพหลักฐาน · ถัดไป 01I ตรวจ checkout ใหม่อีกครั้งด้วย dependency ที่อนุมัติ และส่งรายงาน
+
+- R01 M5 · 2026-12-11 05:30:53 UTC · codex/r01-foundation · HEAD ก่อน checkpoint 3a85d1ea2c20aa6b3217e865a8d3f51aa603f85f · 01I ทบทวนซ้ำแล้ว ไม่มีผลล้มเหลวค้าง ตรวจ frozen install, lint, typecheck, unit 4/4, migration สองรอบ, integration 3/3, build, E2E 2/2 และ audit จาก clone ใหม่ครบ · ถัดไป Supervisor ตรวจรายงาน R01 และผลทดสอบ รอการตัดสินของ Owner ไม่มีสิทธิ์เริ่ม R02
