@@ -1,0 +1,62 @@
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+.npmrc
+*.pem
+*.key
+*.pfx
+*.p12
+*.crt
+*.kdbx
+*.tfstate*
+*.secret
+credentials*.json
+secrets/
+# Isolated tools, generated files and dependencies
+.local/
+.tmp/
+tmp/
+temp/
+node_modules/
+.pnpm-store/
+.npm/
+.cache/
+.vite/
+.nuxt/
+.output/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+*.log
+*.tmp
+*.bak
+*.zip
+*.tgz
+*.tar.gz
+# Test traces, profiles and data
+playwright-report/
+test-results/
+blob-report/
+.auth/
+user-data-dir/
+browser-profile*/
+playwright/.cache/
+*.har
+*.sqlite*
+*.db
+*.dump
+pgdata/
+# Unreviewed originals
+assets/source/
+assets/runtime/
+*.glb
+*.gltf
+*.blend
+# Editor and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
