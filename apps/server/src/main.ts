@@ -1,7 +1,4 @@
-import { createServer } from 'node:http'
-import { health } from './http/health.ts'
-createServer((req,res) => {
-  if (req.method === 'GET' && req.url === '/health') {
-    res.writeHead(200,{'Content-Type':'application/json'}).end(JSON.stringify(health()))
-  } else res.writeHead(404).end()
-}).listen(3100,'127.0.0.1')
+import {boot} from './server.ts'
+const server=await boot(3100)
+console.log('Multiplayer Game Hub',server.origin)
+for(const signal of ['SIGINT','SIGTERM'] as const)process.once(signal,()=>void server.close())

@@ -30,3 +30,5 @@
 - ขั้นถัดไปให้ Supervisor พิจารณาแผนและข้อจำกัด Owner ต้องอนุมัติขอบเขตและ base commit ก่อนเริ่มงาน สิทธิ์อัปเกรดส่วนกลาง การ merge และ deploy ยังไม่รวมในรอบนี้
 
 - R01 M1 · 2026-12-11 05:07:27 UTC · codex/r01-foundation · HEAD ก่อน checkpoint 985a2ea2d145294d69565542dd69a9ba0623721a · ผ่าน build, typecheck, 4 unit tests และ audit 303 dependencies ไม่พบ advisory ใช้ Node 24.24.0 กับ pnpm 11.29.1 แยกใน workspace ติดเงื่อนไขอายุ Playwright 1.66.0 จึงพักการติดตั้ง · ถัดไป M2 เริ่มฐานทดสอบ 127.0.0.1 และรัน db:migrate:test
+
+- R01 M2 · 2026-12-11 05:11:26 UTC · codex/r01-foundation · HEAD ก่อน checkpoint 846f00ab02798912fd26d78ddab1040361dfa5dd · ผ่าน migration ใหม่และซ้ำ, HTTP integration จริง ตรวจ owner, concurrent PUT, session expiry/restart และ CAS ใช้ฐาน game_hub_test เฉพาะเครื่อง พอร์ต 55432 แทนค่าเสนอเดิม Typecheck รอ client platform.ts · ถัดไป M3 เชื่อม Colyseus และ browser cookie ตรวจ admission กับ seat expiry
